@@ -17,6 +17,7 @@ def load_workbook(
     reader.read()
     return reader.wb
 
+
 T = TypeVar('T', bound=SheetTemplate)
 
 
@@ -24,7 +25,7 @@ def validate_xlsx(
         fp: Union[str, Path], model: Type[T],
         sheet_index: int = 0, return_validate_errors=False,
         excel_reader=ExcelReader, **kwargs
-) -> Iterable[T]:
+) -> Iterable[Union[T, BaseException]]:
     wb = load_workbook(fp, excel_reader=excel_reader)
     sheet = wb.worksheets[sheet_index]
     rows = sheet.iter_rows()
@@ -32,7 +33,7 @@ def validate_xlsx(
 
     for row_x, raw_row in enumerate(rows, start=2):
         try:
-            item = model.validate({key: v for key, v in zip(headers, raw_row) if key is not None},)
+            item = model.model_validate({key: v for key, v in zip(headers, raw_row) if key is not None},)
         except BaseException as e:
             if return_validate_errors:
                 yield e
