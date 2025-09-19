@@ -37,6 +37,7 @@ def validate_xlsx(
         except BaseException as e:
             if return_validate_errors:
                 yield e
+                continue
             raise e
 
         yield item
