@@ -22,9 +22,11 @@ def extract_cell_image(v):
         return
     return img_loader.get(coord)
 
+AllValueType = Union[str, int, float]
 
-TextCell = Annotated[
-    Union[str, int, float],
+
+type TextCell[AllValueType] = Annotated[
+    AllValueType,
     BeforeValidator(extract_cell_value),
 ]
 
