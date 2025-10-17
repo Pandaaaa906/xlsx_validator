@@ -8,9 +8,9 @@ from pydantic import BeforeValidator
 
 
 def extract_cell_value(v):
-    if v and not isinstance(v, (Cell, ReadOnlyCell, EmptyCell)):
-        return v
-    return v.value
+    if isinstance(v, (Cell, ReadOnlyCell, EmptyCell)):
+        return v.value
+    return v
 
 
 def extract_cell_image(v):
