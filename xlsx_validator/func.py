@@ -29,7 +29,7 @@ def validate_xlsx(
     wb = load_workbook(fp, excel_reader=excel_reader)
     sheet = wb.worksheets[sheet_index]
     rows = sheet.iter_rows()
-    headers = {th.value: i for i, th in enumerate(next(rows))}
+    headers = tuple(th.value for th in next(rows))
 
     for row_x, raw_row in enumerate(rows, start=2):
         try:
